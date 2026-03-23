@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#c85b25" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="現場日報" />
+    <meta name="description" content="音声から現場日報を作るシンプルな Web アプリ" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <title>現場日報</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">現場向けの最小日報ツール</p>
+        <h1>現場日報</h1>
+        <p class="hero-copy">録音して送るだけ。日報のたたきをすぐ作ります。</p>
+      </header>
+
+      <section class="card recorder-card">
+        <div class="status-row">
+          <span class="status-pill" id="network-status">接続確認中</span>
+          <span class="status-hint" id="recording-status">待機中</span>
+        </div>
+
+        <div class="record-area">
+          <button class="record-button" id="record-button" type="button" aria-label="録音開始">
+            <span class="record-button-core"></span>
+          </button>
+          <p class="timer" id="recording-timer">00:00</p>
+        </div>
+
+        <div class="actions">
+          <button class="secondary-button" id="reset-button" type="button" disabled>撮り直す</button>
+          <button class="primary-button" id="upload-button" type="button" disabled>送信して日報作成</button>
+        </div>
+
+        <p class="install-note">
+          iPhoneでは Safari の共有メニューから「ホーム画面に追加」で使えます。
+        </p>
+      </section>
+
+      <section class="card progress-card hidden" id="progress-card">
+        <p class="section-label">処理中</p>
+        <h2>日報を作成しています</h2>
+        <ol class="progress-list">
+          <li id="step-upload">音声アップロード</li>
+          <li id="step-transcribe">文字起こし</li>
+          <li id="step-structure">日報整形</li>
+        </ol>
+      </section>
+
+      <section class="card result-card hidden" id="result-card">
+        <div class="result-header">
+          <div>
+            <p class="section-label">結果</p>
+            <h2>生成された日報</h2>
+          </div>
+          <div class="result-actions">
+            <button class="ghost-button" id="copy-button" type="button">コピー</button>
+            <button class="ghost-button" id="share-button" type="button">共有</button>
+          </div>
+        </div>
+
+        <label class="field-label" for="report-output">日報本文</label>
+        <textarea id="report-output" rows="18" spellcheck="false"></textarea>
+
+        <details class="details-block">
+          <summary>文字起こしを見る</summary>
+          <p id="transcript-output" class="details-content"></p>
+        </details>
+
+        <details class="details-block">
+          <summary>抽出データを見る</summary>
+          <pre id="structured-output" class="details-content preformatted"></pre>
+        </details>
+      </section>
+
+      <section class="card error-card hidden" id="error-card">
+        <p class="section-label error-label">エラー</p>
+        <p id="error-message"></p>
+      </section>
+    </main>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+  </html>
