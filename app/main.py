@@ -5,9 +5,9 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import get_settings
-from app.schemas import ErrorResponse, HealthResponse, ReportRecord
+from app.schemas import ErrorResponse, HealthResponse, ReportRecord, TranscriptCreateRequest
 from app.services.storage import ensure_data_dirs, load_report
-from app.services.workflow import WorkflowError, create_report_from_audio
+from app.services.workflow import WorkflowError, create_report_from_audio, create_report_from_transcript
 
 
 settings = get_settings()
@@ -65,3 +65,8 @@ async def create_report(audio: UploadFile = File(...)) -> ReportRecord:
         content_type=audio.content_type,
         audio_bytes=audio_bytes,
     )
+
+
+@app.post("/api/reports/from-text", response_model=ReportRecord)
+async def create_report_from_text(body: TranscriptCreateRequest) -> ReportRecord:
+    return await create_report_from_transcript(body.transcript)

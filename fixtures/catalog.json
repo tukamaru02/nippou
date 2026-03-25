@@ -1,0 +1,61 @@
+{
+  "fixtures": [
+    {
+      "id": "sample_normal",
+      "kind": "audio+text",
+      "purpose": "標準的な現場日報の確認",
+      "text_path": "fixtures/texts/sample_normal.txt",
+      "audio_path": "fixtures/audio/sample_normal.wav",
+      "expected_keywords": [
+        "A工区",
+        "側溝据付",
+        "砕石",
+        "埋め戻し"
+      ],
+      "expected_numbers": {
+        "members_count": 4,
+        "start_time": "08:00",
+        "end_time": "17:00"
+      },
+      "expected_categories": [
+        "work_details",
+        "issues",
+        "safety_notes",
+        "next_actions"
+      ],
+      "forbidden_patterns": [
+        "勝手な人数補完",
+        "作業工程の別物化"
+      ]
+    },
+    {
+      "id": "sample_issue",
+      "kind": "audio+text",
+      "purpose": "問題点と安全配慮が入るケースの確認",
+      "text_path": "fixtures/texts/sample_issue.txt",
+      "audio_path": "fixtures/audio/sample_issue.wav",
+      "expected_keywords": [
+        "B工区",
+        "掘削",
+        "配管敷設",
+        "小雨",
+        "継手不足"
+      ],
+      "expected_numbers": {
+        "members_count": 6,
+        "start_time": "07:30",
+        "end_time": "16:30"
+      },
+      "expected_categories": [
+        "work_details",
+        "issues",
+        "safety_notes",
+        "next_actions"
+      ],
+      "forbidden_patterns": [
+        "問題点の欠落",
+        "安全注意の欠落"
+      ]
+    }
+  ]
+}

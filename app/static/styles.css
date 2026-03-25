@@ -155,13 +155,24 @@ body {
 }
 
 .actions,
-.result-actions {
+.result-actions,
+.sample-actions {
   gap: 10px;
 }
 
 .actions > button,
-.result-actions > button {
+.result-actions > button,
+.sample-actions > button {
   flex: 1;
+}
+
+.sample-actions {
+  display: flex;
+  margin-top: 10px;
+}
+
+.sample-button {
+  background: rgba(255, 248, 239, 0.96);
 }
 
 button {
@@ -282,7 +293,8 @@ textarea {
 
   .actions,
   .result-header,
-  .result-actions {
+  .result-actions,
+  .sample-actions {
     flex-direction: column;
     align-items: stretch;
   }

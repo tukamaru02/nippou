@@ -12,6 +12,7 @@ const state = {
 const recordButton = document.querySelector("#record-button");
 const uploadButton = document.querySelector("#upload-button");
 const resetButton = document.querySelector("#reset-button");
+const sampleButton = document.querySelector("#sample-button");
 const timer = document.querySelector("#recording-timer");
 const networkStatus = document.querySelector("#network-status");
 const recordingStatus = document.querySelector("#recording-status");
@@ -79,6 +80,13 @@ function resetRecordingData() {
   uploadButton.disabled = true;
   resetButton.disabled = true;
   recordingStatus.textContent = "待機中";
+}
+
+function setActionButtonsDisabled(disabled) {
+  uploadButton.disabled = disabled || !state.audioBlob;
+  resetButton.disabled = disabled || !state.audioBlob;
+  sampleButton.disabled = disabled;
+  recordButton.disabled = disabled;
 }
 
 function pickMimeType() {
@@ -173,16 +181,18 @@ async function uploadRecording() {
     return;
   }
 
+  return uploadAudioBlob(state.audioBlob, `recording.${guessExtension(state.audioBlob.type || state.mimeType || "audio/webm")}`);
+}
+
+async function uploadAudioBlob(audioBlob, filename) {
   hideError();
   resetProgress();
   progressCard.classList.remove("hidden");
   resultCard.classList.add("hidden");
-  uploadButton.disabled = true;
-  resetButton.disabled = true;
+  setActionButtonsDisabled(true);
 
-  const extension = guessExtension(state.audioBlob.type || state.mimeType || "audio/webm");
   const formData = new FormData();
-  formData.append("audio", state.audioBlob, `recording.${extension}`);
+  formData.append("audio", audioBlob, filename);
   setStepDone("step-upload");
 
   try {
@@ -207,8 +217,28 @@ async function uploadRecording() {
   } catch (error) {
     showError(error.message || "送信に失敗しました。");
   } finally {
-    uploadButton.disabled = false;
-    resetButton.disabled = false;
+    setActionButtonsDisabled(false);
+  }
+}
+
+async function runSampleAudio() {
+  hideError();
+  resetRecordingData();
+  resetTimer();
+  recordingStatus.textContent = "サンプル音声を読み込み中";
+
+  try {
+    const response = await fetch("/static/samples/sample-normal.wav");
+    if (!response.ok) {
+      throw new Error("サンプル音声を取得できませんでした。");
+    }
+
+    const blob = await response.blob();
+    recordingStatus.textContent = "サンプル音声を送信中";
+    await uploadAudioBlob(blob, "sample-normal.wav");
+  } catch (error) {
+    showError(error.message || "サンプル音声の実行に失敗しました。");
+    recordingStatus.textContent = "待機中";
   }
 }
 
@@ -271,6 +301,7 @@ resetButton.addEventListener("click", () => {
   resultCard.classList.add("hidden");
   progressCard.classList.add("hidden");
 });
+sampleButton.addEventListener("click", runSampleAudio);
 copyButton.addEventListener("click", copyReport);
 shareButton.addEventListener("click", shareReport);
 

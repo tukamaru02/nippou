@@ -6,3 +6,5 @@ data/uploads/*
 data/reports/*
 !data/uploads/.gitkeep
 !data/reports/.gitkeep
+fixtures/results/*
+!fixtures/results/.gitkeep

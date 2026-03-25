@@ -42,3 +42,7 @@ class HealthResponse(BaseModel):
 
 class ErrorResponse(BaseModel):
     detail: str
+
+
+class TranscriptCreateRequest(BaseModel):
+    transcript: str = Field(min_length=1)

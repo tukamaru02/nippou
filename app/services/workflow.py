@@ -169,6 +169,23 @@ async def create_report_from_audio(
     audio_path.write_bytes(audio_bytes)
 
     transcript = await transcribe_audio(audio_filename, content_type, audio_bytes)
+    return await create_report_from_transcript(
+        transcript=transcript,
+        audio_filename=audio_filename,
+        report_id=report_id,
+    )
+
+
+async def create_report_from_transcript(
+    transcript: str,
+    audio_filename: str = "transcript.txt",
+    report_id: str | None = None,
+) -> ReportRecord:
+    transcript = transcript.strip()
+    if not transcript:
+        raise WorkflowError("文字起こしテキストが空です。")
+
+    report_id = report_id or uuid4().hex
     fields = await extract_report_fields(transcript)
     created_at = datetime.now(tz=UTC)
     formatted_report = build_formatted_report(fields, created_at)

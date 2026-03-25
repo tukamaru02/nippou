@@ -7,6 +7,7 @@ const APP_SHELL = [
   "/static/icons/icon-192.png",
   "/static/icons/icon-512.png",
   "/static/icons/apple-touch-icon.png",
+  "/static/samples/sample-normal.wav",
 ];
 
 self.addEventListener("install", (event) => {
