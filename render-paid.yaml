@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: nippou
+    runtime: python
+    plan: starter
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    disk:
+      name: report-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: OPENAI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: TRANSCRIPTION_MODEL
+        value: gpt-4o-mini-transcribe
+      - key: REPORT_MODEL
+        value: gpt-4o-mini
+      - key: ENABLE_MOCK_AI
+        value: "false"
+      - key: MAX_UPLOAD_MB
+        value: "25"
+      - key: DATA_DIR
+        value: /var/data

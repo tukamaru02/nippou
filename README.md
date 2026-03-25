@@ -101,3 +101,48 @@ powershell -ExecutionPolicy Bypass -File .\scripts\generate_sample_audio.ps1
 
 結果は `fixtures/results/evaluation-*.json` に保存され、失敗時は終了コード `1` になります。
 現在の `audio fixture` は TTS ベースなので、認識品質の評価では fail が出ることがあります。
+
+## Render で公開
+
+`render.yaml` は無料デモ用です。`render-paid.yaml` は本番寄りの有料構成の控えです。
+
+### 前提
+
+- Render の Web Service を使う
+- 録音機能のため HTTPS で公開する
+- 無料デモでは永続化しない
+- 無料デモでは OpenAI を使わず `ENABLE_MOCK_AI=true` で動かす
+
+### 設定済みファイル
+
+- `render.yaml`
+- `render-paid.yaml`
+- `.python-version`
+
+### 無料デモのデプロイ手順
+
+1. Render で `New +` -> `Blueprint`
+2. GitHub リポジトリ `tukamaru02/nippou` を選択
+3. `render.yaml` を読み込ませる
+4. そのままデプロイする
+
+### 無料デモ版の実行設定
+
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- Health Check: `/api/health`
+- `ENABLE_MOCK_AI=true`
+- `DATA_DIR=/tmp/nippou-data`
+
+### 無料デモ版の注意
+
+- Render の free web service は 15 分 idle でスリープする
+- 次のアクセス時に起動まで少し待つ
+- ファイルは再起動、再デプロイ、スリープ復帰で消える
+- 無料デモ版は UI とフロー確認用で、本番用途ではない
+
+### 本番寄りに切り替える場合
+
+- `render-paid.yaml` を参考に有料プランへ変更する
+- Persistent Disk を付ける
+- `ENABLE_MOCK_AI=false` にして `OPENAI_API_KEY` を設定する
